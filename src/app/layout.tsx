@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MotionReadyProvider } from "@/components/MotionReadyProvider";
+import { ScrollToTopOnLoad } from "@/components/ScrollToTopOnLoad";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,7 +36,10 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} mesh-bg min-h-screen antialiased`}
         suppressHydrationWarning
       >
-        <MotionReadyProvider>{children}</MotionReadyProvider>
+        <MotionReadyProvider>
+          <ScrollToTopOnLoad />
+          {children}
+        </MotionReadyProvider>
       </body>
     </html>
   );
